@@ -1,0 +1,17 @@
+# Dependensi Node.js (Wajib diabaikan)
+node_modules/
+
+# File Environment (Jangan pernah push .env ke publik)
+.env
+
+# Folder Transit (Kita tidak butuh file sampah upload di GitHub)
+uploads/
+!uploads/.gitkeep
+
+# Mesin Biner Codec (Terlalu besar untuk GitHub)
+ffmpeg.exe
+
+# File log debug (Opsional, bawaan npm)
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

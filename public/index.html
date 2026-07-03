@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODEC LAB — Kompresi &amp; Steganografi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="bitstream"><span id="bitstreamText">— loading —</span></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="eyebrow">UAS · Capstone Project</div>
+    <h1>CODEC LAB</h1>
+    <p class="sub">Sistem kompresi/dekompresi dan steganografi untuk Image, Audio, dan Video — seluruhnya berjalan di browser (client-side).</p>
+  </div>
+  <div class="meta">
+    MODE: <b>LOSSY + LOSSLESS</b><br>
+    CHANNELS: <b>IMG / AUD / VID</b><br>
+    ENGINE: <b>Canvas · Web Audio API</b>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="image"><span class="ch">01</span> Image</button>
+    <button class="tab-btn" data-tab="audio"><span class="ch">02</span> Audio</button>
+    <button class="tab-btn" data-tab="video"><span class="ch">03</span> Video</button>
+    <button class="tab-btn" data-tab="about"><span class="ch">?</span> Cara Kerja</button>
+  </nav>
+
+  <main class="panel">
+
+    <!-- ================= IMAGE TAB ================= -->
+   <section id="tab-image" class="tabpage" style="display:none;">
+    <h2>Image Codec & Steganography</h2>
+    <p class="desc">Pemrosesan gambar dialihkan ke server menggunakan library Sharp untuk kompresi dimensi (lebar otomatis 800px) dan algoritma LSB (Least Significant Bit) murni pada tingkat bitwise piksel RGBA untuk steganografi.</p>
+
+    <div class="grid2">
+        <div class="card">
+            <h3><span class="dot"></span>1. Kompresi & Sisipkan Pesan</h3>
+            
+            <label class="field">Pilih Gambar Asli (JPG/PNG):</label>
+            <input type="file" id="imgFile" accept="image/*" style="margin-bottom: 15px;">
+            
+            <label class="field">Pesan Rahasia (Steganografi):</label>
+            <textarea id="imgStegoMsg" rows="3" placeholder="Tulis pesan rahasia di sini..."></textarea>
+            
+            <div class="btnrow">
+                <button class="action" id="imgProcessBtn">Proses & Unduh (.png)</button>
+            </div>
+            
+            <div class="msg note" id="imgProcessMsg">Unggah gambar dan masukkan pesan untuk memulai.</div>
+        </div>
+
+        <div class="card">
+            <h3><span class="dot" style="background:var(--accent2)"></span>2. Ekstrak Pesan Rahasia</h3>
+            
+            <label class="field">Pilih Gambar Tersandi (.png):</label>
+            <input type="file" id="imgDecodeFile" accept="image/png">
+            
+            <div class="btnrow">
+                <button class="action" id="imgDecodeBtn">Ekstrak Pesan</button>
+            </div>
+            
+            <div class="msg" id="imgDecodeMsg">—</div>
+        </div>
+    </div>
+</section>
+
+    <!-- ================= AUDIO TAB ================= -->
+    <section id="tab-audio" class="tabpage" style="display:none;">
+    <h2>Audio Codec & Steganography</h2>
+    <p class="desc">Pemrosesan audio dilakukan di server. Menggunakan FFmpeg untuk menurunkan bitrate (kompresi ukuran) dan metode EOF Injection untuk menyembunyikan pesan rahasia tanpa merusak gelombang suara asli.</p>
+
+    <div class="grid2">
+        <div class="card">
+            <h3><span class="dot"></span>1. Kompresi & Sisipkan Pesan</h3>
+            
+            <label class="field">Pilih Audio Asli:</label>
+            <input type="file" id="audFile" accept="audio/*" style="margin-bottom: 15px;">
+            
+            <label class="field">Pesan Rahasia (Steganografi):</label>
+            <textarea id="audStegoMsg" rows="3" placeholder="Tulis pesan rahasia di sini..."></textarea>
+            
+            <div class="btnrow">
+                <button class="action" id="audProcessBtn">Proses & Unduh (.mp3)</button>
+            </div>
+            
+            <div class="msg note" id="audProcessMsg">Unggah audio dan masukkan pesan untuk memulai.</div>
+        </div>
+
+        <div class="card">
+            <h3><span class="dot" style="background:var(--accent2)"></span>2. Ekstrak Pesan Rahasia</h3>
+            
+            <label class="field">Pilih Audio Tersandi (.mp3):</label>
+            <input type="file" id="audDecodeFile" accept="audio/*">
+            
+            <div class="btnrow">
+                <button class="action" id="audDecodeBtn">Ekstrak Pesan</button>
+            </div>
+            
+            <div class="msg" id="audDecodeMsg">—</div>
+        </div>
+    </div>
+</section>
+
+    <!-- ================= VIDEO TAB ================= -->
+    <section id="tab-video" class="tabpage" style="display:none;">
+    <h2>Video Codec & Steganography</h2>
+    <p class="desc">Video diproses di sisi server menggunakan algoritma kompresi temporal (FFmpeg) untuk mengecilkan ukuran tanpa merusak video. Pesan rahasia disisipkan menggunakan metode EOF (End of File) Injection agar video tetap bisa diputar normal.</p>
+
+    <div class="grid2">
+        <div class="card">
+            <h3><span class="dot"></span>1. Kompresi & Sisipkan Pesan</h3>
+            
+            <label class="field">Pilih Video Asli:</label>
+            <input type="file" id="vidFile" accept="video/*" style="margin-bottom: 15px;">
+            
+            <label class="field">Pesan Rahasia (Steganografi):</label>
+            <textarea id="vidStegoMsg" rows="3" placeholder="Tulis pesan rahasia di sini..."></textarea>
+            
+            <div class="btnrow">
+                <button class="action" id="vidProcessBtn">Proses & Unduh (.mp4)</button>
+            </div>
+            
+            <div class="msg note" id="vidProcessMsg">Unggah video dan masukkan pesan untuk memulai.</div>
+        </div>
+
+        <div class="card">
+            <h3><span class="dot" style="background:var(--accent2)"></span>2. Ekstrak Pesan Rahasia</h3>
+            
+            <label class="field">Pilih Video Tersandi (.mp4):</label>
+            <input type="file" id="vidDecodeFile" accept="video/mp4, video/*">
+            
+            <div class="btnrow">
+                <button class="action" id="vidDecodeBtn">Ekstrak Pesan</button>
+            </div>
+            
+            <div class="msg" id="vidDecodeMsg">—</div>
+        </div>
+    </div>
+</section>
+
+    <!-- ================= ABOUT TAB ================= -->
+    <section id="tab-about" class="tabpage" style="display:none;">
+      <h2>Cara Kerja &amp; Catatan Laporan</h2>
+      <p class="desc">Ringkasan algoritma yang dipakai di setiap channel — cocok dipakai sebagai dasar penjelasan metode pada laporan Kerja Praktek.</p>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3><span class="dot"></span>Kompresi Gambar</h3>
+        <p class="hint">1) <b style="color:var(--text)">Kuantisasi warna</b>: nilai tiap kanal RGB dibulatkan ke sejumlah level tertentu sesuai bit yang dipilih (lossy, mengurangi variasi warna). 2) <b style="color:var(--text)">Run-Length Encoding (RLE)</b>: setelah kuantisasi, deretan byte berulang (mis. area warna solid) disimpan sebagai pasangan (nilai, jumlah pengulangan) — lossless terhadap data hasil kuantisasi.</p>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3><span class="dot"></span>Kompresi Audio</h3>
+        <p class="hint">1) <b style="color:var(--text)">Delta encoding</b>: setiap sampel disimpan sebagai selisih dari sampel sebelumnya, karena sinyal audio cenderung berubah halus antar-sampel. 2) <b style="color:var(--text)">Zig-zag + Varint</b>: selisih (bisa negatif) diubah ke bilangan non-negatif lalu dikodekan dengan panjang byte variabel — selisih kecil memakai 1 byte, bukan 2 byte tetap. Proses ini <b style="color:var(--text)">lossless</b>.</p>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <h3><span class="dot"></span>Kompresi Video</h3>
+        <p class="hint">Video didekomposisi menjadi beberapa frame (gambar diam), lalu tiap frame diproses dengan algoritma kompresi gambar di atas (intra-frame coding). Frame yang sudah dikompresi dapat dirangkai ulang menjadi file .webm menggunakan MediaRecorder + Canvas capture — sehingga hasil akhirnya tetap berupa video yang bisa diputar dan diunduh.</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--accent2)"></span>Steganografi (LSB)</h3>
+        <p class="hint">Least Significant Bit: bit paling tidak signifikan dari setiap byte data pembawa (piksel gambar/frame atau sampel audio) diganti dengan bit dari pesan rahasia. Karena hanya mengubah nilai ±1, perubahan biasanya tidak kasat mata/tidak terdengar. 32 bit pertama menyimpan panjang pesan, sisanya menyimpan isi pesan dalam UTF-8. Untuk audio, file WAV PCM 16-bit dibaca langsung dari byte mentahnya (bukan lewat dekode ulang) agar bit yang disisipkan tidak pernah berubah saat diekstrak.</p>
+      </div>
+
+      <footer class="note">
+        Semua proses berjalan sepenuhnya di browser (client-side JavaScript) — tidak ada file yang diunggah ke server. Struktur proyek dipisah per modul (<code>js/utils.js</code>, <code>js/image-codec.js</code>, <code>js/audio-codec.js</code>, <code>js/video-codec.js</code>, <code>js/main.js</code>) agar mudah dijelaskan bagian per bagian di laporan dan mudah dikembangkan lebih lanjut (mis. mengganti RLE dengan Huffman coding, atau kuantisasi dengan DCT seperti JPEG asli). Lihat <code>README.md</code> untuk detail struktur proyek.
+      </footer>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/image-codec.js"></script>
+<script src="js/audio-codec.js"></script>
+<script src="js/video-codec.js"></script>
+<script src="js/main.js"></script>
+<script>document.getElementById("imgMaxDimLabel").textContent = CODEC_CONFIG.MAX_IMAGE_DIM;</script>
+</body>
+</html>
