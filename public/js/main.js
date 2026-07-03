@@ -16,4 +16,35 @@
   });
 
   initBitstreamMarquee();
+
+  // Theme toggle (light/dark) - persisted in localStorage
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      root.setAttribute('data-theme', 'light');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    const icon = theme === 'light' ? '🌙' : '☀️';
+    const text = theme === 'light' ? 'Dark mode' : 'Light mode';
+    const iconEl = themeToggle?.querySelector('.theme-icon');
+    const textEl = themeToggle?.querySelector('.theme-text');
+    if (iconEl) iconEl.textContent = icon;
+    if (textEl) textEl.textContent = text;
+  }
+
+  const savedTheme = localStorage.getItem('theme');
+  applyTheme(savedTheme || 'dark');
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      const next = current === 'light' ? 'dark' : 'light';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    });
+  }
 })();
+
